@@ -29,7 +29,7 @@ Use a single reading column on mobile and desktop. Stack the date field and butt
 | Evidence        | Use an inline `Collapsible` with a **View sources** button. Show each referenced original event description or verbatim log excerpt with its source ID. Render evidence as escaped React text, preserving line breaks and wrapping long lines.                                             |
 | Feedback        | Use `Skeleton` with a readable loading status. Show data warnings in an `Alert` above results. Show a failed request in a destructive `Alert` with a **Retry** button that repeats the failed date. Use `Empty` for a successful response with no items and keep any feed warning visible. |
 
-Add only the needed components from the official shadcn registry. The scaffold is configured and its component directory is currently empty. Defer a custom calendar, extra navigation, charts, and theme controls.
+Use the components from the official shadcn registry in `src/components/ui`. Defer a custom calendar, extra navigation, charts, and theme controls.
 
 ## Build order and acceptance
 
