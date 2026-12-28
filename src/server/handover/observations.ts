@@ -100,7 +100,12 @@ function getTopic(eventType: string, source: string) {
 function getStatus(topic: string, source: string, status?: string): Status {
   const reportedStatus = status?.toLowerCase().trim()
   const saysOpen =
-    /\b(?:not (?:yet )?(?:fixed|resolved|charged|collected|working)|never collected|still (?:open|pending|unpaid|not settled)|no deposit (?:collected|on file)|(?:stays|remains) out of order|has(?:n't| not) been (?:fixed|resolved))\b/i.test(
+    /\b(?:not (?:yet )?(?:fixed|resolved|charged|collected|working)|never collected|still (?:open|pending|unpaid|not settled)|no deposit (?:collected|on file)|(?:stays|remains) out of order|has(?:n't| not) been (?:fixed|resolved)|(?:waiting|needs) to be (?:fixed|resolved|repaired))\b/i.test(
+      source,
+    )
+  const saysClosed =
+    !saysOpen &&
+    /\b(?:resolved|fixed|repaired|leak stopped|issue (?:was )?closed|paid in full)\b|收了.{0,20}(?:费|費)|(?:已|已经|已經).{0,15}(?:解决|解決)/i.test(
       source,
     )
   if (reportedStatus === 'resolved' || reportedStatus === 'closed') {
@@ -112,7 +117,8 @@ function getStatus(topic: string, source: string, status?: string): Status {
   )
     return 'uncertain'
   if (topic === 'awareness' && !saysOpen) return 'closed'
-  if (reportedStatus || saysOpen) return 'open'
+  if (reportedStatus) return saysClosed ? 'uncertain' : 'open'
+  if (saysOpen) return 'open'
   if (
     topic === 'safe' &&
     /无法|無法|打不开|打不開|锁在|鎖在|\b(?:jammed|stuck|locked inside)\b/i.test(
@@ -120,13 +126,7 @@ function getStatus(topic: string, source: string, status?: string): Status {
     )
   )
     return 'open'
-  if (
-    /\b(?:resolved|fixed|repaired|leak stopped|issue (?:was )?closed|paid in full)\b|收了.{0,20}(?:费|費)|(?:已|已经|已經).{0,15}(?:解决|解決)/i.test(
-      source,
-    )
-  )
-    return 'closed'
-  return 'uncertain'
+  return saysClosed ? 'closed' : 'uncertain'
 }
 
 function detailFor(source: string) {
@@ -252,7 +252,10 @@ function getSummary(
       }
     case 'maintenance':
       return {
-        headline: `Follow up on maintenance${location}.`,
+        headline:
+          status === 'uncertain'
+            ? `Verify the maintenance status${location}.`
+            : `Follow up on maintenance${location}.`,
         details: detail,
         priority: 'pending' as const,
       }

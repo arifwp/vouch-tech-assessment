@@ -159,6 +159,32 @@ test('a resolved status and contradictory description stay visible for review', 
   )
 })
 
+test('an open status and a reported fix need verification before closure', () => {
+  const event = {
+    id: 'opposite-conflict',
+    timestamp: '2026-05-30T02:10:00+08:00',
+    type: 'maintenance',
+    status: 'unresolved',
+    room: '501',
+    description: 'The sink is fixed. Water is draining normally.',
+  }
+  const result = generateHandover({
+    ...fixture('2026-05-30'),
+    events: [event],
+    proseText: '',
+  })
+  const item = itemFor(result, event.id)
+  assert.equal(item.priority, 'pending')
+  assert.equal(item.state, 'new_tonight')
+  assert.match(item.text, /verify the maintenance status for room 501/i)
+  assert.ok(
+    result.warnings.some((warning) =>
+      /room 501.*conflicts with the description/i.test(warning),
+    ),
+  )
+  assert.equal(result.sources[event.id].text, event.description)
+})
+
 test('dated prose uses its shift heading and excludes entries after 07:00', () => {
   const result = generateHandover({
     ...fixture('2026-05-30'),

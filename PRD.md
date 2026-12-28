@@ -49,7 +49,7 @@ Use `design.md` as the first checkpoint. Build the API and verify the fixture ou
 
 - GitHub repository URL with full, unsquashed commit history and committed agent rules.
 - Deployed browser URL, API URL, and a sample `curl` command that generates a handover.
-- `DECISIONS.md` with what was built and skipped, reconciliation and grounding choices, how incomplete and contradictory input is handled, limits on unseen input, where AI helped most, one verified AI claim or code change with the check and result, a correction commit if applicable, priorities for hours 3–6, and one surprise.
+- `DECISIONS.md` with what was built, what was skipped and why, reconciliation and grounding choices, how incomplete and contradictory input is handled, and limits on unseen input. Include where AI helped most and one verified AI claim or code change with what it was checked against, the command or test, the result, and a correction commit if applicable. Include priorities for hours 3–6 and one surprise.
 - One representative AI conversation export, as a paste or screenshot.
 
 Submit by replying to the invitation email and keeping `hr@vouch-technologies.com` in CC.

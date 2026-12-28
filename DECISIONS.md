@@ -23,6 +23,10 @@ AI helped most with turning the brief into fixture assertions and wiring the end
 node --test --test-name-pattern 'May 30' tests/handover.test.mjs
 ```
 
+The targeted test passed. The departure-warning correction is in [commit `88c9a56`](https://github.com/arifwp/vouch-tech-assessment/commit/88c9a56ff0a2913aa899a2fbc4edef1fe9994b89).
+
+The submission audit also checked both directions of a status conflict. An open maintenance event whose description says the issue was fixed now asks staff to verify the status and produces a warning. The original description remains available as evidence.
+
 ## Hours 3–6
 
 Expand multilingual and malformed-log coverage first, explore structured extraction with human-labeled examples, and add explicit stay IDs where the upstream data supports them. Then add IANA timezone support and operational metrics before testing with live hotel feeds.
